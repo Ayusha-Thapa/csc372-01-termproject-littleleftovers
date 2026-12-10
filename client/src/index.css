@@ -245,7 +245,7 @@ img {
 
 #search-section {
   max-width: 44rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem; /* space between the form and the results */
 }
 
 /* short burnt orange line under the main headings */
@@ -540,6 +540,35 @@ img {
   border-left-color: var(--error-border);
 }
 
+/* ---------- search results ---------- */
+
+/* three recipe cards in one row on desktop */
+#search-results {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+/* previous / next buttons with "Page 1 of 4" between them */
+#results-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+
+#results-pages .button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#page-indicator {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
 /* ---------- recipe cards ---------- */
 
 .recipe-grid {
@@ -798,6 +827,12 @@ img {
     grid-template-columns: 1fr;
     gap: 1.75rem;
   }
+
+  /* cards stack on tablets and phones (not too wide, so photos stay a nice size) */
+  #search-results {
+    grid-template-columns: 1fr;
+    max-width: 30rem;
+  }
 }
 
 @media (width <= 40rem) {
@@ -809,6 +844,24 @@ img {
   #nav-list {
     gap: 0.25rem 1rem;
     font-size: 0.95rem;
+  }
+
+  /* page number on its own line, buttons side by side below it */
+  #results-pages {
+    max-width: 30rem;
+  }
+
+  #page-indicator {
+    flex-basis: 100%;
+    order: -1;
+    text-align: center;
+  }
+
+  #results-pages .button {
+    flex: 1;
+    align-self: stretch; /* same height even if one label wraps */
+    padding: 0.55rem 0.75rem;
+    font-size: 0.9rem;
   }
 
   #search-form,

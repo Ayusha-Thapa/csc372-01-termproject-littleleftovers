@@ -8,6 +8,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SavedRecipeCard from '../components/saved-recipe-card.jsx'
+import { formatTitle } from '../format-title.js'
 
 /**
  * Shows the recipe box, or the right message for each state
@@ -31,7 +32,7 @@ function RecipeBoxPage({ user, authChecked, savedRecipes, savedError, onRetry, o
    */
   async function handleDelete(recipe) {
     await onDelete(recipe.id)
-    setMessage(`Removed “${recipe.title}” from your recipe box.`)
+    setMessage(`Removed “${formatTitle(recipe.title)}” from your recipe box.`)
   }
 
   let heading = <h1 id="box-heading">Your little recipe box</h1>

@@ -32,6 +32,7 @@ function App() {
   let [search, setSearch] = useState({
     status: 'idle', // idle | loading | done | error
     results: [],
+    page: 0, // which group of 3 results is showing (0 = first)
     error: '',
     values: { ingredients: '', type: '', maxTime: '' },
   })
@@ -78,6 +79,15 @@ function App() {
   }, [notice])
 
   /**
+   * Shows a different page of search results. No new API request,
+   * it just picks which results to show.
+   * @param {number} page - page number, starting at 0
+   */
+  function handlePageChange(page) {
+    setSearch((current) => ({ ...current, page }))
+  }
+
+  /**
    * Gets the logged-in user's saved recipes from the server.
    */
   async function loadSavedRecipes() {
@@ -95,7 +105,7 @@ function App() {
    * @param {object} values - { ingredients, type, maxTime } from the form
    */
   async function handleSearch(values) {
-    setSearch((current) => ({ ...current, status: 'loading', error: '', values }))
+    setSearch((current) => ({ ...current, status: 'loading', error: '', values, page: 0 }))
 
     let params = new URLSearchParams({ ingredients: values.ingredients })
     if (values.type) {
@@ -228,7 +238,7 @@ function App() {
         </div>
 
         <Routes>
-          <Route path="/" element={<HomePage search={search} onSearch={handleSearch} {...saveProps} />} />
+          <Route path="/" element={<HomePage search={search} onSearch={handleSearch} onPageChange={handlePageChange} {...saveProps} />} />
           <Route path="/recipes/:id" element={<RecipeDetailPage {...saveProps} />} />
           <Route path="/login" element={<LoginPage user={user} onLogin={handleLogin} />} />
           <Route path="/signup" element={<SignupPage user={user} onSignup={handleSignup} />} />

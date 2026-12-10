@@ -7,6 +7,7 @@
  */
 import { Link } from 'react-router-dom'
 import RecipeImage from './recipe-image.jsx'
+import { formatTitle } from '../format-title.js'
 
 /**
  * Shows a recipe's photo, title, cooking time, and which ingredients
@@ -17,16 +18,17 @@ import RecipeImage from './recipe-image.jsx'
  * @returns {JSX.Element} the card
  */
 function RecipeCard({ recipe, children }) {
+  let title = formatTitle(recipe.title)
   let used = recipe.usedIngredients
   let missed = recipe.missedIngredients
 
   return (
     <article className="recipe-card">
-      <RecipeImage src={recipe.image} alt={`Photo of ${recipe.title}`} />
+      <RecipeImage src={recipe.image} alt={`Photo of ${title}`} />
 
       <div className="recipe-card-body">
         <h3 className="recipe-card-title">
-          <Link to={`/recipes/${recipe.id}`} className="card-link">{recipe.title}</Link>
+          <Link to={`/recipes/${recipe.id}`} className="card-link">{title}</Link>
         </h3>
 
         {typeof recipe.readyInMinutes === 'number' && (

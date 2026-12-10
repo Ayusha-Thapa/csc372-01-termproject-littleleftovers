@@ -8,6 +8,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import RecipeImage from './recipe-image.jsx'
+import { formatTitle } from '../format-title.js'
 
 let STATUS_LABELS = {
   want_to_try: 'Want to try',
@@ -24,6 +25,7 @@ let STATUS_LABELS = {
  * @returns {JSX.Element} the card
  */
 function SavedRecipeCard({ recipe, onUpdate, onDelete }) {
+  let title = formatTitle(recipe.title)
   let [editing, setEditing] = useState(false)
   let [confirmingRemove, setConfirmingRemove] = useState(false)
   let [note, setNote] = useState(recipe.note)
@@ -78,12 +80,12 @@ function SavedRecipeCard({ recipe, onUpdate, onDelete }) {
 
   return (
     <article className="recipe-card">
-      <RecipeImage src={recipe.imageUrl} alt={`Photo of ${recipe.title}`} />
+      <RecipeImage src={recipe.imageUrl} alt={`Photo of ${title}`} />
 
       <div className="recipe-card-body">
         <p className={`status-label status-${recipe.status.replaceAll('_', '-')}`}>{STATUS_LABELS[recipe.status]}</p>
         <h3 className="recipe-card-title">
-          <Link to={`/recipes/${recipe.spoonacularId}`}>{recipe.title}</Link>
+          <Link to={`/recipes/${recipe.spoonacularId}`}>{title}</Link>
         </h3>
 
         {editing ? (

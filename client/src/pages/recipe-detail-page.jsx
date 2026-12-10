@@ -10,6 +10,7 @@ import { Link, useParams } from 'react-router-dom'
 import { apiRequest } from '../api.js'
 import RecipeImage from '../components/recipe-image.jsx'
 import SaveButton from '../components/save-button.jsx'
+import { formatTitle } from '../format-title.js'
 
 /**
  * Loads one recipe from our API using the id in the url (/recipes/:id).
@@ -66,11 +67,11 @@ function RecipeDetailPage({ user, savedIds, onSave }) {
 
       <div id="recipe-top">
         <div id="recipe-top-photo">
-          <RecipeImage src={recipe.image} alt={`Photo of ${recipe.title}`} />
+          <RecipeImage src={recipe.image} alt={`Photo of ${formatTitle(recipe.title)}`} />
         </div>
 
         <div>
-          <h1>{recipe.title}</h1>
+          <h1>{formatTitle(recipe.title)}</h1>
 
           <ul id="recipe-facts">
             {typeof recipe.readyInMinutes === 'number' && <li>Ready in {recipe.readyInMinutes} minutes</li>}
