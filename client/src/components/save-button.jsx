@@ -52,7 +52,7 @@ function SaveButton({ recipe, user, isSaved, onSave }) {
   }
 
   return (
-    <div className="save-control">
+    <div>
       {isSaved ? (
         <p className="saved-label">
           Saved to your recipe box. <Link to="/recipe-box">View box</Link>

@@ -10,7 +10,13 @@ import passport from 'passport';
 import { Strategy as LocalStrategy } from 'passport-local';
 import { findUserByEmail, findUserById } from '../models/user-model.js';
 
-// checks an email and password when someone logs in
+/**
+ * Checks an email and password when someone logs in.
+ * Calls done(null, user) if they match, or done(null, false) if not.
+ * @param {string} email - email from the login form
+ * @param {string} password - password from the login form
+ * @param {Function} done - tells passport the result
+ */
 passport.use(new LocalStrategy(
   // our form sends "email" instead of passport's default "username"
   { usernameField: 'email' },
@@ -32,12 +38,20 @@ passport.use(new LocalStrategy(
   }
 ));
 
-// only the user's id gets saved in the session
+/**
+ * Saves only the user's id in the session.
+ * @param {object} user - the logged-in user
+ * @param {Function} done - gets the value to store
+ */
 passport.serializeUser((user, done) => {
   done(null, user.id);
 });
 
-// on each request, use the id from the session to load the user into req.user
+/**
+ * On each request, loads the user from the id in the session into req.user.
+ * @param {number} id - user id from the session
+ * @param {Function} done - gets the user, or false if they no longer exist
+ */
 passport.deserializeUser(async (id, done) => {
   try {
     let user = await findUserById(id);

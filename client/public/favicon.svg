@@ -4,10 +4,11 @@
     Date: December 10, 2026
     Course: CSC 372-01
 
-    Browser tab icon: a green bowl with a leaf.
+    Little Leftovers icon: a tomato red bowl with a golden rim and two leaves.
+    Used as the browser tab icon and the header logo.
   -->
-  <path d="M8 30h48a24 24 0 0 1-48 0z" fill="#5b8c5a"/>
-  <path d="M6 28h52v4H6z" fill="#3f6b3f"/>
-  <path d="M32 26c0-8 5-14 13-16-1 8-6 14-13 16z" fill="#8fbf7f"/>
-  <path d="M30 26c-6-2-10-7-10-13 6 1 10 6 10 13z" fill="#e8a05c"/>
+  <path d="M8 30h48a24 24 0 0 1-48 0z" fill="#ad352b"/>
+  <path d="M6 28h52v4H6z" fill="#e9b949"/>
+  <path d="M32 26c0-8 5-14 13-16-1 8-6 14-13 16z" fill="#b65024"/>
+  <path d="M30 26c-6-2-10-7-10-13 6 1 10 6 10 13z" fill="#e9b949"/>
 </svg>

@@ -49,7 +49,7 @@ function AuthForm({ submitLabel, passwordAutoComplete, onSubmit }) {
   }
 
   return (
-    <form className="auth-form" onSubmit={handleSubmit} noValidate>
+    <form id="auth-form" onSubmit={handleSubmit} noValidate>
       <div className="field">
         <label htmlFor="email">Email</label>
         <input

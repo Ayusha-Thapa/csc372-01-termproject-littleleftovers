@@ -25,7 +25,7 @@ function LoginPage({ user, onLogin }) {
   }
 
   return (
-    <section className="auth-page" aria-labelledby="login-heading">
+    <section id="auth-page" aria-labelledby="login-heading">
       <h1 id="login-heading">Welcome back</h1>
       <p className="section-intro">Log in to save recipes and open your little recipe box.</p>
       <AuthForm
@@ -33,7 +33,7 @@ function LoginPage({ user, onLogin }) {
         passwordAutoComplete="current-password"
         onSubmit={onLogin}
       />
-      <p className="auth-switch">
+      <p id="auth-switch">
         New here? <Link to="/signup" state={location.state}>Create an account</Link>
       </p>
     </section>

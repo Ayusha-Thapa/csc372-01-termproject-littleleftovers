@@ -12,7 +12,7 @@
  */
 function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer id="site-footer">
       <p>
         Recipe data and photos from{' '}
         <a href="https://spoonacular.com/food-api">Spoonacular</a>

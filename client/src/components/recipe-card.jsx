@@ -35,7 +35,7 @@ function RecipeCard({ recipe, children }) {
 
         {used && used.length > 0 && (
           <p className="ingredient-line">
-            <span className="ingredient-label have">You have:</span> {used.join(', ')}
+            <span className="ingredient-label">You have:</span> {used.join(', ')}
           </p>
         )}
 

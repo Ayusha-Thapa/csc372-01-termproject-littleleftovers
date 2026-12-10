@@ -23,11 +23,10 @@ import SaveButton from '../components/save-button.jsx'
  */
 function HomePage({ search, onSearch, user, savedIds, onSave }) {
   let isLoading = search.status === 'loading'
-  let { values } = search
 
   return (
     <>
-      <section className="search-section" aria-labelledby="search-heading">
+      <section id="search-section" aria-labelledby="search-heading">
         <h1 id="search-heading">What&rsquo;s in your fridge?</h1>
         <p className="section-intro">
           List a few ingredients you&rsquo;d like to use up, and we&rsquo;ll find
@@ -36,7 +35,7 @@ function HomePage({ search, onSearch, user, savedIds, onSave }) {
         <SearchForm initialValues={search.values} onSearch={onSearch} isLoading={isLoading} />
       </section>
 
-      <section className="results-section" aria-labelledby="results-heading">
+      <section aria-labelledby="results-heading">
         <h2 id="results-heading" className="visually-hidden">Search results</h2>
 
         {/* screen readers announce changes in this area */}
@@ -49,12 +48,8 @@ function HomePage({ search, onSearch, user, savedIds, onSave }) {
 
           {search.status === 'done' && search.results.length === 0 && (
             <div className="status-message">
-              <p className="status-title">No recipes use all of those ingredients.</p>
-              <p>
-                Try removing an ingredient
-                {values.maxTime && ', or allow more cooking time'}
-                {values.type && ', or set the meal type to \u201cAny\u201d'}.
-              </p>
+              <p className="status-title">No matching recipes found.</p>
+              <p>Try adjusting your ingredients or filters.</p>
             </div>
           )}
         </div>

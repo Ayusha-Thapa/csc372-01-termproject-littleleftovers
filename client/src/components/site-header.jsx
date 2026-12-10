@@ -3,7 +3,7 @@
  * Date: December 10, 2026
  * Course: CSC 372-01
  *
- * Header shown on every page: the site name, tagline, and main links.
+ * Header shown on every page: the logo, site name, tagline, and main links.
  */
 import { Link, NavLink } from 'react-router-dom'
 
@@ -17,20 +17,24 @@ import { Link, NavLink } from 'react-router-dom'
  */
 function SiteHeader({ user, onLogout }) {
   return (
-    <header className="site-header">
-      <div className="site-header-inner">
-        <div className="brand">
-          <Link to="/" className="brand-name">Little Leftovers</Link>
-          <p className="brand-tagline">Turn what you have into something delicious.</p>
+    <header id="site-header">
+      <div id="header-inner">
+        <div>
+          {/* empty alt: the site name next to it already labels the link */}
+          <Link to="/" id="brand-link">
+            <img id="brand-logo" src="/favicon.svg" alt="" width="36" height="36" />
+            Little Leftovers
+          </Link>
+          <p id="brand-tagline">Turn what you have into something delicious.</p>
         </div>
 
         <nav aria-label="Main">
-          <ul className="nav-list">
+          <ul id="nav-list">
             <li><NavLink to="/" end className="nav-link">Find recipes</NavLink></li>
             <li><NavLink to="/recipe-box" className="nav-link">My recipe box</NavLink></li>
             {user ? (
               <li>
-                <button type="button" className="nav-link nav-button" onClick={onLogout}>
+                <button type="button" id="logout-button" className="nav-link" onClick={onLogout}>
                   Log out
                 </button>
               </li>

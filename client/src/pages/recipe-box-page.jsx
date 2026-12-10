@@ -73,7 +73,7 @@ function RecipeBoxPage({ user, authChecked, savedRecipes, savedError, onRetry, o
 
   return (
     <section aria-labelledby="box-heading">
-      <div className="box-intro">
+      <div id="box-intro">
         {heading}
         {savedRecipes.length > 0 && (
           <p className="section-intro">

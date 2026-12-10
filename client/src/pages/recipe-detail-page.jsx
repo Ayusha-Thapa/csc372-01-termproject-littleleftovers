@@ -28,8 +28,11 @@ function RecipeDetailPage({ user, savedIds, onSave }) {
   let loading = result.id !== id
   let { recipe, error } = result
 
+  /**
+   * Loads the recipe whenever the id in the URL changes.
+   * @returns {Function} cleanup that cancels the request if the user leaves first
+   */
   useEffect(() => {
-    // cancel the request if the user leaves before it finishes
     let controller = new AbortController()
 
     apiRequest(`/api/recipes/${id}`, { signal: controller.signal })
@@ -58,27 +61,27 @@ function RecipeDetailPage({ user, savedIds, onSave }) {
   }
 
   return (
-    <article className="recipe-detail">
-      <p className="back-link"><Link to="/">&larr; Back to your search</Link></p>
+    <article>
+      <p id="back-link"><Link to="/">&larr; Back to your search</Link></p>
 
-      <div className="recipe-detail-top">
-        <div className="recipe-detail-photo">
+      <div id="recipe-top">
+        <div id="recipe-top-photo">
           <RecipeImage src={recipe.image} alt={`Photo of ${recipe.title}`} />
         </div>
 
-        <div className="recipe-detail-info">
+        <div>
           <h1>{recipe.title}</h1>
 
-          <ul className="recipe-facts">
+          <ul id="recipe-facts">
             {typeof recipe.readyInMinutes === 'number' && <li>Ready in {recipe.readyInMinutes} minutes</li>}
             {typeof recipe.servings === 'number' && <li>Serves {recipe.servings}</li>}
           </ul>
           {recipe.diets.length > 0 && (
-            <p className="recipe-diets">Diet info from Spoonacular: {recipe.diets.join(', ')}</p>
+            <p id="recipe-diets">Diet info from Spoonacular: {recipe.diets.join(', ')}</p>
           )}
 
           {recipe.sourceUrl && (
-            <p className="recipe-source">
+            <p id="recipe-source">
               Original recipe from{' '}
               <a href={recipe.sourceUrl} target="_blank" rel="noopener noreferrer">
                 {recipe.sourceName || 'the source website'}
@@ -96,11 +99,11 @@ function RecipeDetailPage({ user, savedIds, onSave }) {
         </div>
       </div>
 
-      <div className="recipe-detail-columns">
+      <div id="recipe-columns">
         <section aria-labelledby="ingredients-heading">
           <h2 id="ingredients-heading">Ingredients</h2>
           {recipe.ingredients.length > 0 ? (
-            <ul className="ingredient-list">
+            <ul id="ingredient-list">
               {recipe.ingredients.map((item, index) => (
                 <li key={index}>{item}</li>
               ))}
@@ -113,13 +116,13 @@ function RecipeDetailPage({ user, savedIds, onSave }) {
         <section aria-labelledby="steps-heading">
           <h2 id="steps-heading">Instructions</h2>
           {recipe.steps.length > 0 ? (
-            <ol className="step-list">
+            <ol id="step-list">
               {recipe.steps.map((step, index) => (
                 <li key={index}>{step}</li>
               ))}
             </ol>
           ) : (
-            <div className="missing-steps">
+            <div id="missing-steps">
               <p>The steps for this recipe aren&rsquo;t included here.</p>
               {recipe.sourceUrl ? (
                 <p>

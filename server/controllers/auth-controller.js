@@ -93,6 +93,11 @@ export function login(req, res, next) {
     return res.status(400).json({ error: 'Please enter your email and password.' });
   }
 
+  /**
+   * Runs after passport checks the email and password.
+   * @param {Error|null} err - a server error, if one happened
+   * @param {object|false} user - the matching user, or false
+   */
   passport.authenticate('local', (err, user) => {
     if (err) {
       return next(err);

@@ -53,7 +53,7 @@ function SearchForm({ initialValues, onSearch, isLoading }) {
   }
 
   return (
-    <form className="search-form" onSubmit={handleSubmit} noValidate>
+    <form id="search-form" onSubmit={handleSubmit} noValidate>
       <div className="field">
         <label htmlFor="ingredients">Ingredients you have</label>
         <input
@@ -70,7 +70,7 @@ function SearchForm({ initialValues, onSearch, isLoading }) {
         {formError && <p id="ingredients-error" className="field-error">{formError}</p>}
       </div>
 
-      <div className="search-form-row">
+      <div id="search-filters">
         <div className="field">
           <label htmlFor="meal-type">Meal type</label>
           <select id="meal-type" value={type} onChange={(event) => setType(event.target.value)}>

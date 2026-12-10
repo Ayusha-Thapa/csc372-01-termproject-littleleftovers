@@ -77,7 +77,7 @@ function SavedRecipeCard({ recipe, onUpdate, onDelete }) {
   }
 
   return (
-    <article className="recipe-card saved-card">
+    <article className="recipe-card">
       <RecipeImage src={recipe.imageUrl} alt={`Photo of ${recipe.title}`} />
 
       <div className="recipe-card-body">
@@ -134,8 +134,8 @@ function SavedRecipeCard({ recipe, onUpdate, onDelete }) {
             )}
 
             {confirmingRemove ? (
-              <div className="confirm-remove">
-                <p>Remove this recipe from your box?</p>
+              <div>
+                <p className="confirm-question">Remove this recipe from your box?</p>
                 <div className="button-row">
                   <button type="button" className="button button-primary button-small" onClick={handleRemove} disabled={busy}>
                     {busy ? 'Removing…' : 'Yes, remove'}

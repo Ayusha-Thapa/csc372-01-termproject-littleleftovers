@@ -106,7 +106,7 @@ img {
 }
 
 /* link that appears when you press tab, to jump past the header */
-.skip-link {
+#skip-link {
   position: absolute;
   top: -3rem;
   left: 1rem;
@@ -117,19 +117,19 @@ img {
   border-radius: var(--radius-small);
 }
 
-.skip-link:focus {
+#skip-link:focus {
   top: 1rem;
 }
 
 /* ---------- layout ---------- */
 
-.site {
+#site {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
-.page {
+#main {
   flex: 1;
   width: 100%;
   max-width: 70rem;
@@ -143,11 +143,11 @@ img {
 
 /* ---------- header ---------- */
 
-.site-header {
+#site-header {
   border-bottom: 1px solid var(--line);
 }
 
-.site-header-inner {
+#header-inner {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 2rem;
@@ -158,22 +158,33 @@ img {
   padding: 1.25rem;
 }
 
-.brand-name {
+/* logo and site name together make one home link */
+#brand-link {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
   font-family: var(--font-heading);
   font-size: 1.6rem;
   font-weight: 600;
+  line-height: 1.2;
   color: var(--tomato);
   text-decoration: none;
 }
 
-.brand-tagline {
+#brand-logo {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+#brand-tagline {
   margin: 0;
   font-size: 0.95rem;
   font-style: italic;
   color: var(--ink-soft);
 }
 
-.nav-list {
+#nav-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.5rem;
@@ -205,7 +216,7 @@ img {
 }
 
 /* the log out button looks like the other nav links */
-.nav-button {
+#logout-button {
   font: inherit;
   font-weight: 600;
   line-height: 1.5;
@@ -218,7 +229,7 @@ img {
 
 /* ---------- footer ---------- */
 
-.site-footer {
+#site-footer {
   padding: 2rem 1.25rem;
   font-size: 0.9rem;
   color: var(--ink-soft);
@@ -226,21 +237,21 @@ img {
   border-top: 1px solid var(--line);
 }
 
-.site-footer p {
+#site-footer p {
   margin: 0.25rem 0;
 }
 
 /* ---------- page intros ---------- */
 
-.search-section {
+#search-section {
   max-width: 44rem;
   margin-bottom: 2.5rem;
 }
 
 /* short burnt orange line under the main headings */
-.search-section h1::after,
-.box-intro h1::after,
-.auth-page h1::after {
+#search-section h1::after,
+#box-intro h1::after,
+#auth-page h1::after {
   display: block;
   width: 3rem;
   height: 3px;
@@ -255,21 +266,21 @@ img {
   color: var(--ink-soft);
 }
 
-.box-intro {
+#box-intro {
   margin-bottom: 1.5rem;
 }
 
 /* ---------- forms ---------- */
 
-.search-form,
-.auth-form {
+#search-form,
+#auth-form {
   padding: 1.5rem;
   background-color: var(--panel);
   border: 1px solid var(--panel-line);
   border-radius: var(--radius);
 }
 
-.search-form-row {
+#search-filters {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
   gap: 1rem;
@@ -281,8 +292,11 @@ img {
   margin-bottom: 1rem;
 }
 
-.search-form .field,
 .edit-form .field {
+  margin-bottom: 0;
+}
+
+#search-form .field {
   margin-bottom: 0;
 }
 
@@ -499,7 +513,7 @@ img {
 }
 
 /* notice at the top of the page after logging in or out */
-.notice {
+#notice {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
@@ -512,15 +526,15 @@ img {
   border-radius: var(--radius-small);
 }
 
-.notice p {
+#notice p {
   margin: 0;
 }
 
-.notice-success {
+#notice.notice-success {
   background-color: var(--butter);
 }
 
-.notice-error {
+#notice.notice-error {
   color: var(--error);
   background-color: var(--error-pale);
   border-left-color: var(--error-border);
@@ -681,7 +695,7 @@ img {
   border-color: var(--tomato);
 }
 
-.confirm-remove p {
+.confirm-question {
   margin-bottom: 0.5rem;
   font-weight: 600;
 }
@@ -692,11 +706,11 @@ img {
 
 /* ---------- recipe details ---------- */
 
-.back-link {
+#back-link {
   margin-bottom: 1.5rem;
 }
 
-.recipe-detail-top {
+#recipe-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2.5rem;
@@ -704,11 +718,11 @@ img {
   margin-bottom: 3rem;
 }
 
-.recipe-detail-photo .recipe-photo {
+#recipe-top-photo .recipe-photo {
   border-radius: var(--radius);
 }
 
-.recipe-facts {
+#recipe-facts {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.5rem;
@@ -718,85 +732,91 @@ img {
   list-style: none;
 }
 
-.recipe-diets,
-.recipe-source {
+#recipe-diets,
+#recipe-source {
   color: var(--ink-soft);
 }
 
-.recipe-source {
+#recipe-source {
   margin-bottom: 1.5rem;
 }
 
-.recipe-detail-columns {
+#recipe-columns {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 2.5rem;
 }
 
-.ingredient-list,
-.step-list {
+#ingredient-list,
+#step-list {
   padding-left: 1.25rem;
 }
 
-.ingredient-list li,
-.step-list li {
+#ingredient-list li,
+#step-list li {
   margin-bottom: 0.6rem;
 }
 
-.ingredient-list li::marker {
+#ingredient-list li::marker {
   color: var(--burnt);
 }
 
-.step-list li::marker {
+#step-list li::marker {
   font-weight: 700;
   color: var(--tomato);
 }
 
-.missing-steps {
+#missing-steps {
   padding: 1rem 1.25rem;
   background-color: var(--peach);
   border-radius: var(--radius);
 }
 
-.missing-steps p:last-child {
+#missing-steps p:last-child {
   margin-bottom: 0;
 }
 
 /* ---------- login and signup ---------- */
 
-.auth-page {
+#auth-page {
   max-width: 28rem;
 }
 
-.auth-form .message {
+#auth-form .message {
   margin: 0 0 1rem;
 }
 
-.auth-switch {
+#auth-switch {
   margin-top: 1.25rem;
 }
 
 /* ---------- small screens ---------- */
 
 @media (width <= 48rem) {
-  .recipe-detail-top,
-  .recipe-detail-columns {
+  #recipe-top,
+  #recipe-columns {
     grid-template-columns: 1fr;
     gap: 1.75rem;
   }
 }
 
 @media (width <= 40rem) {
-  .page {
+  #main {
     padding-top: 1.75rem;
   }
 
-  .search-form,
-  .auth-form {
+  /* fits all four links on one line on most phones */
+  #nav-list {
+    gap: 0.25rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  #search-form,
+  #auth-form {
     padding: 1.15rem;
   }
 
-  .search-form-row {
+  #search-filters {
     grid-template-columns: 1fr;
   }
 }

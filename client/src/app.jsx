@@ -46,7 +46,9 @@ function App() {
   // short message at the top of the page, like "You're logged out"
   let [notice, setNotice] = useState(null)
 
-  // when the app first loads, ask the server if someone is already logged in
+  /**
+   * When the app first loads, asks the server if someone is already logged in.
+   */
   useEffect(() => {
     apiRequest('/auth/me')
       .then((data) => setUser(data.user))
@@ -54,14 +56,19 @@ function App() {
       .finally(() => setAuthChecked(true))
   }, [])
 
-  // load the recipe box when someone logs in
+  /**
+   * Loads the recipe box when someone logs in.
+   */
   useEffect(() => {
     if (user) {
       loadSavedRecipes()
     }
   }, [user])
 
-  // hide the notice after 6 seconds
+  /**
+   * Hides the notice after 6 seconds.
+   * @returns {Function|undefined} cleanup that cancels the timer
+   */
   useEffect(() => {
     if (!notice) {
       return
@@ -204,14 +211,14 @@ function App() {
   let saveProps = { user, savedIds, onSave: handleSaveRecipe }
 
   return (
-    <div className="site">
-      <a className="skip-link" href="#main">Skip to main content</a>
+    <div id="site">
+      <a id="skip-link" href="#main">Skip to main content</a>
       <SiteHeader user={user} onLogout={handleLogout} />
 
-      <main id="main" className="page">
+      <main id="main">
         <div aria-live="polite">
           {notice && (
-            <div className={`notice notice-${notice.type}`}>
+            <div id="notice" className={`notice-${notice.type}`}>
               <p>{notice.text}</p>
               <button type="button" className="link-button" onClick={() => setNotice(null)}>
                 Dismiss
