@@ -1,0 +1,22 @@
+# Name: Ayusha Thapa
+# Date: December 10, 2026
+# Course: CSC 372-01
+#
+# Files git should not track.
+
+# installed packages
+node_modules/
+
+# secrets - never commit these
+.env
+.env.*
+
+# build output
+client/dist/
+
+# logs and editor/OS files
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+

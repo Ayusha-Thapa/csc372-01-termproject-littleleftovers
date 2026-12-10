@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!--
+    Name: Ayusha Thapa
+    Date: December 10, 2026
+    Course: CSC 372-01
+
+    Browser tab icon: a green bowl with a leaf.
+  -->
+  <path d="M8 30h48a24 24 0 0 1-48 0z" fill="#5b8c5a"/>
+  <path d="M6 28h52v4H6z" fill="#3f6b3f"/>
+  <path d="M32 26c0-8 5-14 13-16-1 8-6 14-13 16z" fill="#8fbf7f"/>
+  <path d="M30 26c-6-2-10-7-10-13 6 1 10 6 10 13z" fill="#e8a05c"/>
+</svg>

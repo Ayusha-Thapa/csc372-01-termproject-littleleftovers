@@ -1,0 +1,802 @@
+/*
+ * Name: Ayusha Thapa
+ * Date: December 10, 2026
+ * Course: CSC 372-01
+ *
+ * Styles for Little Leftovers. A fresh recipe-journal look:
+ * a white page, pale yellow form panels, tomato red headings,
+ * and small burnt orange and peach accents.
+ */
+
+/* ---------- variables ---------- */
+
+/* colors and sizes saved as variables so the theme is easy to change */
+:root {
+  --white: #fff; /* page background */
+  --cream-dark: #f6eee6; /* photo placeholder */
+  --tomato: #ad352b; /* headings and main buttons */
+  --tomato-dark: #8e2a22; /* button hover */
+  --burnt: #b65024; /* small accents and labels */
+  --butter: #fff0bc; /* success messages and "made it" */
+  --panel: #fff8df; /* search, signup, and login panels */
+  --panel-line: #e8dfc5; /* border around those panels */
+  --peach: #fbe3d3; /* highlight background (notes, "want to try") */
+  --ink: #392d28; /* main text */
+  --ink-soft: #6b5c55; /* smaller, quieter text */
+  --line: #eadfd3; /* soft borders */
+  --line-strong: #9c8c84; /* form field borders (easy to see) */
+
+  /* errors use a berry color so they don't look like the red branding */
+  --error: #7a1f5c;
+  --error-border: #a3337f;
+  --error-pale: #fbeff6;
+  --font-heading: fraunces, georgia, serif;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+  --radius: 12px;
+  --radius-small: 8px;
+  --shadow: 0 1px 3px rgb(57 45 40 / 6%);
+}
+
+/* ---------- base ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--white);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--tomato);
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--tomato);
+  text-decoration-color: var(--burnt);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--tomato-dark);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* outline so keyboard users can see what's focused */
+:focus-visible {
+  outline: 3px solid var(--burnt);
+  outline-offset: 2px;
+}
+
+/* hides text visually but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* link that appears when you press tab, to jump past the header */
+.skip-link {
+  position: absolute;
+  top: -3rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  color: var(--white);
+  background-color: var(--tomato);
+  border-radius: var(--radius-small);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- layout ---------- */
+
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.simple-page {
+  max-width: 44rem;
+}
+
+/* ---------- header ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--tomato);
+  text-decoration: none;
+}
+
+.brand-tagline {
+  margin: 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 0.25rem 0;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover {
+  color: var(--tomato);
+  border-bottom-color: var(--line);
+}
+
+/* NavLink adds aria-current="page" to the current page's link */
+.nav-link[aria-current="page"] {
+  color: var(--tomato);
+  border-bottom-color: var(--burnt);
+}
+
+/* the log out button looks like the other nav links */
+.nav-button {
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  background: none;
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  padding: 2rem 1.25rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+/* ---------- page intros ---------- */
+
+.search-section {
+  max-width: 44rem;
+  margin-bottom: 2.5rem;
+}
+
+/* short burnt orange line under the main headings */
+.search-section h1::after,
+.box-intro h1::after,
+.auth-page h1::after {
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.75rem;
+  content: "";
+  background-color: var(--burnt);
+  border-radius: 2px;
+}
+
+.section-intro {
+  margin-bottom: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.box-intro {
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- forms ---------- */
+
+.search-form,
+.auth-form {
+  padding: 1.5rem;
+  background-color: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+}
+
+.search-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+  margin-top: 1rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.search-form .field,
+.edit-form .field {
+  margin-bottom: 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  color: var(--ink);
+  background-color: var(--white);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+/* dropdowns: our own arrow, 16px from the right edge,
+   with extra right padding so the text never runs under it */
+.field select {
+  padding-right: 2.75rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23392d28' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.75rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--ink-soft);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--error-border);
+}
+
+.field-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.field-error {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.status-choice {
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.status-choice legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.radio-label {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-right: 1.25rem;
+  cursor: pointer;
+}
+
+.radio-label input {
+  accent-color: var(--tomato);
+}
+
+/* ---------- buttons ---------- */
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.button-primary {
+  color: var(--white);
+  background-color: var(--tomato);
+}
+
+.button-primary:hover:not(:disabled) {
+  color: var(--white);
+  background-color: var(--tomato-dark);
+}
+
+.button-secondary {
+  color: var(--ink);
+  background-color: var(--white);
+  border-color: var(--line-strong);
+}
+
+.button-secondary:hover:not(:disabled) {
+  color: var(--tomato);
+  border-color: var(--tomato);
+}
+
+.button-full {
+  width: 100%;
+}
+
+.button-small {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.9rem;
+}
+
+/* a button that looks like a text link */
+.link-button {
+  padding: 0;
+  font: inherit;
+  color: var(--tomato);
+  text-decoration: underline;
+  text-decoration-color: var(--burnt);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.link-button:hover {
+  color: var(--tomato-dark);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+
+/* ---------- messages ---------- */
+
+/* white box for loading, empty, and "no results" */
+.status-message {
+  max-width: 44rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.status-message > :last-child {
+  margin-bottom: 0;
+}
+
+.status-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--tomato);
+}
+
+/* small colored messages: success, info, error */
+.message {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.95rem;
+  border-left: 4px solid;
+  border-radius: var(--radius-small);
+}
+
+/* smaller version used inside recipe-box cards */
+.message-small {
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.85rem;
+  border-left-width: 3px;
+}
+
+.message-success {
+  color: var(--ink);
+  background-color: var(--butter);
+  border-left-color: var(--burnt);
+}
+
+.message-info {
+  color: var(--ink);
+  background-color: var(--peach);
+  border-left-color: var(--burnt);
+}
+
+.message-error {
+  max-width: 44rem;
+  font-weight: 600;
+  color: var(--error);
+  background-color: var(--error-pale);
+  border-left-color: var(--error-border);
+}
+
+/* notice at the top of the page after logging in or out */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 44rem;
+  margin-bottom: 2rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--burnt);
+  border-radius: var(--radius-small);
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice-success {
+  background-color: var(--butter);
+}
+
+.notice-error {
+  color: var(--error);
+  background-color: var(--error-pale);
+  border-left-color: var(--error-border);
+}
+
+/* ---------- recipe cards ---------- */
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.recipe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.recipe-card:hover {
+  border-color: var(--line-strong);
+}
+
+/* every photo has the same shape, cropped to fill the space */
+.recipe-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--cream-dark);
+}
+
+.photo-unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.recipe-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem 1.15rem 1.25rem;
+}
+
+.recipe-card-title {
+  font-size: 1.2rem;
+}
+
+.recipe-card-title a {
+  color: var(--tomato);
+  text-decoration: none;
+}
+
+.recipe-card-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--burnt);
+}
+
+/* makes the whole search card clickable, not just the title */
+.card-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.recipe-card-time {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.ingredient-line {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.ingredient-label {
+  font-weight: 700;
+}
+
+.ingredient-label.need {
+  color: var(--burnt);
+}
+
+/* buttons sit above the clickable card link */
+.recipe-card-actions {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.saved-label {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---------- recipe box ---------- */
+
+.status-label {
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.status-want-to-try {
+  background-color: var(--peach);
+}
+
+.status-made-it {
+  background-color: var(--butter);
+}
+
+.saved-note {
+  font-size: 0.95rem;
+  white-space: pre-line; /* keeps line breaks the user typed */
+}
+
+.saved-note-empty {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* "Edit note" and "Remove": small and quiet so the title and note stand out */
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.small-action {
+  min-height: 2rem; /* still easy to tap */
+  padding: 0.25rem 0.7rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.small-action:hover {
+  color: var(--tomato);
+  border-color: var(--tomato);
+}
+
+.confirm-remove p {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.edit-form {
+  margin-top: 0.25rem;
+}
+
+/* ---------- recipe details ---------- */
+
+.back-link {
+  margin-bottom: 1.5rem;
+}
+
+.recipe-detail-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+.recipe-detail-photo .recipe-photo {
+  border-radius: var(--radius);
+}
+
+.recipe-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  font-weight: 600;
+  list-style: none;
+}
+
+.recipe-diets,
+.recipe-source {
+  color: var(--ink-soft);
+}
+
+.recipe-source {
+  margin-bottom: 1.5rem;
+}
+
+.recipe-detail-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 2.5rem;
+}
+
+.ingredient-list,
+.step-list {
+  padding-left: 1.25rem;
+}
+
+.ingredient-list li,
+.step-list li {
+  margin-bottom: 0.6rem;
+}
+
+.ingredient-list li::marker {
+  color: var(--burnt);
+}
+
+.step-list li::marker {
+  font-weight: 700;
+  color: var(--tomato);
+}
+
+.missing-steps {
+  padding: 1rem 1.25rem;
+  background-color: var(--peach);
+  border-radius: var(--radius);
+}
+
+.missing-steps p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- login and signup ---------- */
+
+.auth-page {
+  max-width: 28rem;
+}
+
+.auth-form .message {
+  margin: 0 0 1rem;
+}
+
+.auth-switch {
+  margin-top: 1.25rem;
+}
+
+/* ---------- small screens ---------- */
+
+@media (width <= 48rem) {
+  .recipe-detail-top,
+  .recipe-detail-columns {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media (width <= 40rem) {
+  .page {
+    padding-top: 1.75rem;
+  }
+
+  .search-form,
+  .auth-form {
+    padding: 1.15rem;
+  }
+
+  .search-form-row {
+    grid-template-columns: 1fr;
+  }
+}

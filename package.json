@@ -1,0 +1,27 @@
+{
+  "name": "little-leftovers",
+  "version": "1.0.0",
+  "description": "Little Leftovers: find recipes using ingredients you already have, then save them to your recipe box.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "node --env-file=.env --watch server/server.js",
+    "client": "npm run dev --prefix client",
+    "db:setup": "node --env-file=.env server/db/setup.js",
+    "db:migrate": "node --env-file=.env server/db/setup.js server/db/migrate-local-auth.sql",
+    "build": "npm install --prefix client --include=dev && npm run build --prefix client",
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-pg-simple": "^10.0.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pg": "^8.23.1"
+  }
+}
